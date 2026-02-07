@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Eli Clicker</title>
+  <style>
+    html,body{height:100%;margin:0;font-family:Inter,Segoe UI,Arial;background:#0f1724;color:#e6eef8;display:flex;align-items:center;justify-content:center}
+    .card{width:360px;background:linear-gradient(180deg,#0b1220, #08111a);border-radius:12px;padding:18px;box-shadow:0 8px 28px rgba(2,6,23,0.6);text-align:center}
+    h1{margin:6px 0 12px;font-size:20px}
+    #count{font-size:44px;font-weight:700;margin:6px 0}
+    #clicker{width:220px;height:220px;border-radius:110px;background:linear-gradient(180deg,#10b981,#0ea5a4);display:inline-flex;align-items:center;justify-content:center;color:#001;font-size:20px;font-weight:800;box-shadow:0 10px 30px rgba(16,185,129,0.18);cursor:pointer;user-select:none}
+    .row{display:flex;gap:8px;margin-top:12px}
+    button.up{flex:1;padding:10px;border-radius:8px;border:0;background:#111827;color:#fff;cursor:pointer}
+    .muted{color:#9fb0c7;font-size:13px;margin-top:8px}
+    .small{font-size:13px}
+    #controls{margin-top:12px;display:flex;gap:8px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Eli Clicker</h1>
+    <div id="count">0</div>
+    <div id="clicker">CLICK</div>
+    <div class="muted small">Clicks per manual press: <span id="perClick">1</span></div>
+    <div id="controls" class="row">
+      <button id="buyAuto" class="up">Buy Auto (+1/s) <div style="font-size:12px" id="costAuto">Cost: 50</div></button>
+      <button id="buyMulti" class="up">Buy +1 Click <div style="font-size:12px" id="costMulti">Cost: 30</div></button>
+    </div>
+    <div class="muted">Auto: <span id="auto">0</span>/s &nbsp; | &nbsp; Best: <span id="best">0</span></div>
+    <div class="muted" style="margin-top:10px">Controls: click the big circle or press <strong>Space</strong>. Press <strong>R</strong> to reset.</div>
+    <div style="margin-top:10px"><a href="index.html">← Back</a></div>
+  </div>
+
+  <script src="eli.js"></script>
+</body>
+</html>

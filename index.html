@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+  <title>Tap Bubbles — Mobile Game</title>
+  <meta name="description" content="Simple touch-first bubble popping game">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ui">
+    <div id="score">Score: 0</div>
+    <div id="health">Health: 100</div>
+  </div>
+
+  <canvas id="game"></canvas>
+
+  <div class="overlay" id="menu">
+    <h1>Stickman Archers</h1>
+    <p>Control the left archer. Tap to shoot arrows at incoming enemy archers. Survive as long as you can.</p>
+    <button id="start" onclick="startGame()">Start</button>
+    <div style="margin-top:12px"><a href="eli.html">Play Eli Clicker →</a></div>
+  </div>
+
+  <div class="overlay hidden" id="gameover">
+    <h2>Game Over</h2>
+    <div id="final-score">Score: 0</div>
+    <button id="restart" onclick="startGame()">Play Again</button>
+  </div>
+
+  <div class="overlay hidden" id="leaderboard">
+    <h2>Leaderboard</h2>
+    <ol id="leader-list"></ol>
+    <div style="display:flex;gap:12px;margin-top:16px">
+      <button id="close-leader">Close</button>
+      <button id="clear-leader">Clear</button>
+    </div>
+  </div>
+
+  <script src="script.js?v=2"></script>
+  <script>
+    // Defensive boot: bind Start with fallbacks, expose a visible force-start button
+    (function(){
+      function safeLog(...args){ try{ console.log.apply(console,args); }catch(e){} }
+      document.addEventListener('DOMContentLoaded', ()=>{
+        safeLog('page DOMContentLoaded');
+        const startBtn = document.getElementById('start');
+        // ensure startGame exists before binding
+        if(typeof window.startGame === 'function'){
+          safeLog('startGame is available');
+          startBtn.onclick = ()=> window.startGame();
+        } else {
+          safeLog('startGame NOT available yet — attaching safe handler');
+          startBtn.onclick = ()=> { try{ if(window.startGame) window.startGame(); else alert('Game script not loaded yet — try refresh'); }catch(e){ alert('start failed'); } };
+        }
+        // friendly menu tap to start
+        const menu = document.getElementById('menu');
+        if(menu){ menu.addEventListener('click', ()=>{ try{ if(window.startGame) window.startGame(); }catch(e){} }); }
+        // add a visible force-start button for debugging on devices
+        const fs = document.createElement('button'); fs.id = 'force-start'; fs.textContent = 'Force Start';
+        fs.style.position = 'fixed'; fs.style.right = '12px'; fs.style.bottom = '12px'; fs.style.zIndex = 999999; fs.style.padding = '10px 12px'; fs.style.background='#0366d6'; fs.style.color='#fff'; fs.style.border='none'; fs.style.borderRadius='8px';
+        fs.onclick = ()=>{ try{ if(window.startGame) window.startGame(); else alert('startGame not defined'); }catch(e){ console.error(e); } };
+        document.body.appendChild(fs);
+      });
+    })();
+  </script>
+</body>
+</html>
